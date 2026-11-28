@@ -63,7 +63,8 @@ export function llmsTxt(input: {
   ]
   for (const p of projects) {
     const link = p.href ?? p.live
-    const head = link ? `[${p.name}](${link})` : `${p.name}${p.private ? ' (private)' : ''}`
+    const name = link ? `[${p.name}](${link})` : p.name
+    const head = `${name}${p.private ? ' (private)' : ''}`
     out.push(`- ${head}: ${p.description} ${p.interesting} Stack: ${p.stack.join(', ')}.`)
   }
   out.push('', '## Experience', '')

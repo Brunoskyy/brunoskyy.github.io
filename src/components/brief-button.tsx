@@ -1,7 +1,9 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+
+import { useCopy } from '@/lib/use-copy'
 
 /*
   A file tab that copies a project's brief as a prompt. On hover or keyboard
@@ -12,24 +14,15 @@ import { useEffect, useState } from 'react'
 const PREVIEW_LINES = 7
 
 export function BriefButton({ text, filename }: { text: string; filename: string }) {
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const { state, copy: copyText } = useCopy(2000)
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
-
-  useEffect(() => {
-    if (state === 'idle') return
-    const t = window.setTimeout(() => setState('idle'), 2000)
-    return () => window.clearTimeout(t)
-  }, [state])
 
   const copy = (e: React.MouseEvent) => {
     // The card behind is one big link to the repository; keep the click here.
     e.preventDefault()
     e.stopPropagation()
-    navigator.clipboard.writeText(text).then(
-      () => setState('copied'),
-      () => setState('failed'),
-    )
+    void copyText(text)
   }
 
   const lines = text.split('\n').slice(0, PREVIEW_LINES)
@@ -79,7 +72,7 @@ export function BriefButton({ text, filename }: { text: string; filename: string
               exit={reduce ? undefined : { y: -10, opacity: 0 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
               className="inline-flex items-center gap-1.5"
-              aria-live="polite"
+              aria-hidden="true"
             >
               {state === 'copied' ? (
                 <svg
@@ -93,12 +86,14 @@ export function BriefButton({ text, filename }: { text: string; filename: string
                 >
                   <path d="M5 12l5 5L20 7" />
                 </svg>
-              ) : (
-                <span aria-hidden="true">⌘C</span>
-              )}
+              ) : null}
               {label}
             </motion.span>
           </AnimatePresence>
+          {/* Stays mounted, so screen readers hear the change; the animated copy above is visual only. */}
+          <span className="sr-only" aria-live="polite">
+            {label}
+          </span>
         </span>
       </button>
 

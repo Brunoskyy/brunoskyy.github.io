@@ -67,3 +67,21 @@ describe('llmsTxt', () => {
     expect(text).not.toContain('## Optional')
   })
 })
+
+describe('llmsTxt private projects', () => {
+  it('keeps the private marker when a private project links to a live demo', () => {
+    const text = llmsTxt({
+      owner: {
+        ...owner,
+        email: 'a@b.c',
+        linkedin: 'https://linkedin.com/in/x',
+        github: 'https://github.com/Brunoskyy',
+        location: 'Fortaleza, Brazil',
+      },
+      projects: [toProjectView({ ...base, private: true, live: 'https://demo.example' }, null)],
+      experience: [],
+      repos: [],
+    })
+    expect(text).toContain('- [Switchboard](https://demo.example) (private): ')
+  })
+})

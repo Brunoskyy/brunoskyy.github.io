@@ -1,26 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCopy } from '@/lib/use-copy'
 
 /** Copies `text` to the clipboard, with a short confirmation in place of the label. */
 export function CopyButton({ text, label }: { text: string; label: string }) {
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
-
-  useEffect(() => {
-    if (state === 'idle') return
-    const t = window.setTimeout(() => setState('idle'), 1800)
-    return () => window.clearTimeout(t)
-  }, [state])
+  const { state, copy } = useCopy(1800)
 
   return (
     <button
       type="button"
-      onClick={() =>
-        navigator.clipboard.writeText(text).then(
-          () => setState('copied'),
-          () => setState('failed'),
-        )
-      }
+      onClick={() => void copy(text)}
       className="border-line text-muted hover:text-ink hover:border-accent inline-flex items-center gap-1.5 rounded-full border px-3 py-1 align-middle font-mono text-xs transition-colors"
     >
       <svg
