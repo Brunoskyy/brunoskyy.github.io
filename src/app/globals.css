@@ -1,18 +1,23 @@
 @import 'tailwindcss';
 
 /*
-  Warm paper and ink, one terracotta accent. The site is a page to read, so
-  the palette stays out of the way and the type does the work.
+  Near-black and near-white, one acid lime. In light the lime only fills
+  (selection, button, link strokes); in dark it is also the text accent.
+  The type still does most of the work.
 */
 :root {
-  --bg: #f6f2ec;
-  --surface: #fbf9f5;
-  --ink: #1b1917;
-  --muted: #625c53;
-  --line: #d8d0c3;
-  --accent: #b4532a;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #5c5c5c;
+  --line: #e4e4e2;
+  /* Text accents. Lime is unreadable as text on white, so in light they go black. */
+  --accent: #0a0a0a;
   --accent-ink: #ffffff;
-  --grain: 0.06;
+  /* Fills: selection, the copy button, link underlines. Lime in both themes. */
+  --fill: #c6f432;
+  --fill-ink: #0a0a0a;
+  --grain: 0.03;
   --grain-blend: multiply;
   --grain-filter: none;
   color-scheme: light;
@@ -25,13 +30,15 @@
 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #131110;
-    --surface: #1b1816;
-    --ink: #ece5d8;
-    --muted: #a49c8e;
-    --line: #2e2a26;
-    --accent: #e6905f;
-    --accent-ink: #1b1917;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --ink: #ededed;
+    --muted: #9a9a9a;
+    --line: #262626;
+    --accent: #c6f432;
+    --accent-ink: #0a0a0a;
+    --fill: #c6f432;
+    --fill-ink: #0a0a0a;
     --grain: 0.07;
     --grain-blend: screen;
     --grain-filter: invert(1);
@@ -40,13 +47,15 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #131110;
-  --surface: #1b1816;
-  --ink: #ece5d8;
-  --muted: #a49c8e;
-  --line: #2e2a26;
-  --accent: #e6905f;
-  --accent-ink: #1b1917;
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --ink: #ededed;
+  --muted: #9a9a9a;
+  --line: #262626;
+  --accent: #c6f432;
+  --accent-ink: #0a0a0a;
+  --fill: #c6f432;
+  --fill-ink: #0a0a0a;
   --grain: 0.07;
   --grain-blend: screen;
   --grain-filter: invert(1);
@@ -61,6 +70,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-fill: var(--fill);
+  --color-fill-ink: var(--fill-ink);
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-instrument);
   --font-mono: var(--font-plex-mono);
@@ -81,8 +92,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
 }
 
 :focus-visible {
@@ -109,19 +120,23 @@ body {
     'WONK' 1;
 }
 
-/* Links in running text: underline that thickens on hover, no color jump. */
+/* Links in running text: a lime highlighter stroke that fills the word on hover. */
 .prose-link {
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 3px;
+  padding-bottom: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   transition:
-    text-decoration-color 160ms ease,
-    text-decoration-thickness 160ms ease;
+    background-size 180ms ease,
+    color 180ms ease;
 }
 .prose-link:hover {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  background-size: 100% 100%;
+  color: var(--fill-ink);
 }
 
 /* Paired screenshots: one per theme, following the same rule as the tokens. */
