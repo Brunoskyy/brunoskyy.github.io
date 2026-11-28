@@ -11,11 +11,13 @@ import { RepoRow } from '@/components/repo-row'
 import { Section } from '@/components/section'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { experience, featured, otherWork, profile } from '@/data/projects'
+import { totalStars } from '@/lib/agent-context'
 import { loadProjects, loadRepos } from '@/lib/github'
 
 export default async function Home() {
   const [projects, repos] = await Promise.all([loadProjects(featured), loadRepos(otherWork)])
   const github = `https://github.com/${profile.login}`
+  const stars = totalStars(projects, repos)
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
@@ -55,6 +57,15 @@ export default async function Home() {
               </li>
             </ul>
           </nav>
+          {stars > 0 && (
+            <a
+              href={`${github}?tab=repositories&sort=stargazers`}
+              className="text-muted hover:text-ink font-mono text-xs whitespace-nowrap"
+              aria-label={`${stars} stars on GitHub`}
+            >
+              ★ {stars}
+            </a>
+          )}
           <ThemeToggle />
         </div>
       </header>
