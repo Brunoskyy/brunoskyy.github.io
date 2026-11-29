@@ -17,25 +17,25 @@ export default function Image() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: 72,
-        background: '#f6f2ec',
-        color: '#1b1917',
+        background: '#0a0a0a',
+        color: '#ededed',
         fontFamily: 'serif',
       }}
     >
       <div
-        style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 28, color: '#625c53' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 28, color: '#9a9a9a' }}
       >
-        <div style={{ width: 22, height: 22, borderRadius: 6, background: '#b4532a' }} />
+        <div style={{ width: 22, height: 22, borderRadius: 6, background: '#c6f432' }} />
         brunoskyy.github.io
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -3 }}>{profile.name}</div>
-        <div style={{ fontSize: 40, color: '#625c53', lineHeight: 1.2 }}>
+        <div style={{ fontSize: 40, color: '#9a9a9a', lineHeight: 1.2 }}>
           Senior fullstack engineer. React, TypeScript and the services behind them, built to hold
           up under load and under review.
         </div>
       </div>
-      <div style={{ display: 'flex', fontSize: 26, color: '#b4532a' }}>{profile.location}</div>
+      <div style={{ display: 'flex', fontSize: 26, color: '#c6f432' }}>{profile.location}</div>
     </div>,
     size,
   )
