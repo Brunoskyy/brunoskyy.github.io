@@ -27,7 +27,7 @@ export function Timeline({ children, label }: { children: ReactNode; label?: str
       />
       <motion.span
         aria-hidden="true"
-        className="bg-accent absolute top-14 bottom-8 left-6 hidden w-px origin-top -translate-x-1/2 sm:block"
+        className="bg-fill absolute top-14 bottom-8 left-6 hidden w-px origin-top -translate-x-1/2 sm:block"
         // With reduced motion, [data-reveal] in globals.css shows it full.
         data-reveal=""
         style={{ scaleY: progress }}

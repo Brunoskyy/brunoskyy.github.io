@@ -1,8 +1,11 @@
 import Image from 'next/image'
 
+import { profile } from '@/data/projects'
+import { projectContext } from '@/lib/agent-context'
 import type { ProjectView } from '@/lib/github'
 import { formatMonth } from '@/lib/github'
 
+import { BriefButton } from './brief-button'
 import { ProjectShot } from './project-shot'
 
 export function ProjectCard({ project }: { project: ProjectView }) {
@@ -74,24 +77,25 @@ export function ProjectCard({ project }: { project: ProjectView }) {
           ))}
         </ul>
 
-        {(project.href || project.live) && (
-          <ul className="relative z-10 flex gap-5 pt-1 text-sm">
-            {project.href && (
-              <li>
-                <a href={project.href} className="prose-link">
-                  Repository
-                </a>
-              </li>
-            )}
-            {project.live && (
-              <li>
-                <a href={project.live} className="prose-link">
-                  Live
-                </a>
-              </li>
-            )}
-          </ul>
-        )}
+        <ul className="relative z-20 flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
+          {project.href && (
+            <li>
+              <a href={project.href} className="prose-link">
+                Repository
+              </a>
+            </li>
+          )}
+          {project.live && (
+            <li>
+              <a href={project.live} className="prose-link">
+                Live
+              </a>
+            </li>
+          )}
+          <li>
+            <BriefButton text={projectContext(project, profile)} filename={`${project.repo}.md`} />
+          </li>
+        </ul>
       </div>
 
       <div className="min-w-0 self-start md:pt-1">
